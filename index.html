@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Luxury</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo" data-page="home">
+            PIZZA
+            <span>LUXURY</span>
+        </a>
+
+        <nav class="nav">
+            <a href="#" data-page="home" class="active">Acasă</a>
+            <a href="#" data-page="products">Produse</a>
+            <a href="#" data-page="pizza">Pizza</a>
+            <a href="#" data-page="salads">Salate</a>
+            <a href="#" data-page="drinks">Băuturi</a>
+            <a href="#" data-page="cart">Comenzi</a>
+            <a href="#" data-page="about">Despre noi</a>
+            <a href="#" data-page="register">Logare</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="small-btn" type="button" data-page="login">Conectare</button>
+            <button class="small-btn cart-top" type="button" data-page="cart">
+                🛒 Coș <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="page active-page">
+            <div class="hero panel">
+                <div class="hero-text">
+                    <p class="gold-label">DIN PROMOȚIE</p>
+                    <h1>Pizza Specială</h1>
+                    <h2>300 lei</h2>
+                    <p>Două pizza aromate, băuturi reci și livrare rapidă.</p>
+                    <button class="main-btn" type="button" data-page="products">Vezi meniul</button>
+                </div>
+
+                <img src="Promotie.png" alt="Promoție Pizza Luxury">
+            </div>
+        </section>
+
+        <section id="products" class="page">
+            <div class="panel">
+                <h1 class="page-title">Produse</h1>
+
+                <div class="filters">
+                    <button class="filter-btn active" type="button" data-filter="all">Toate</button>
+                    <button class="filter-btn" type="button" data-filter="pizza">Pizza</button>
+                    <button class="filter-btn" type="button" data-filter="salads">Salate</button>
+                    <button class="filter-btn" type="button" data-filter="drinks">Băuturi</button>
+                </div>
+
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+        </section>
+
+        <section id="pizza" class="page">
+            <div class="panel">
+                <h1 class="page-title">Pizza</h1>
+                <div id="pizzaGrid" class="products-grid"></div>
+            </div>
+        </section>
+
+        <section id="salads" class="page">
+            <div class="panel">
+                <h1 class="page-title">Salate</h1>
+                <div id="saladsGrid" class="products-grid three-grid"></div>
+            </div>
+        </section>
+
+        <section id="drinks" class="page">
+            <div class="panel">
+                <h1 class="page-title">Băuturi</h1>
+                <div id="drinksGrid" class="products-grid three-grid"></div>
+            </div>
+        </section>
+
+        <section id="productDetail" class="page">
+            <div class="detail panel">
+                <div class="detail-image">
+                    <span class="badge">DIN PROMOȚIE</span>
+                    <img src="Pizza.PNG" alt="Frutti di Mare">
+                    <h2>FRUTTI DI MARE</h2>
+                </div>
+
+                <div class="detail-info">
+                    <h1>FRUTTI DI MARE</h1>
+                    <h2>180 lei</h2>
+
+                    <h3>Dimensiune</h3>
+                    <div class="option-group">
+                        <button class="option active" type="button">30cm</button>
+                        <button class="option" type="button">35cm</button>
+                        <button class="option" type="button">40cm</button>
+                    </div>
+
+                    <h3>Aluat</h3>
+                    <div class="option-group">
+                        <button class="option active" type="button">Clasic</button>
+                        <button class="option" type="button">Subțire</button>
+                        <button class="option" type="button">Gros</button>
+                    </div>
+
+                    <button class="main-btn add-cart-detail" type="button" data-id="1">
+                        Adaugă în coș 🛒
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="page">
+            <div class="order panel">
+                <h1 class="page-title">Comandă</h1>
+
+                <div class="customer-fields">
+                    <input id="customerName" type="text" placeholder="Numele">
+                    <input id="customerPhone" type="tel" placeholder="Nr. telefon">
+                    <input id="customerAddress" type="text" placeholder="Adresa">
+                </div>
+
+                <div class="cart-panel">
+                    <div>
+                        <div id="cartItems"></div>
+
+                        <div class="coupon">
+                            <input id="promoCode" type="text" placeholder="Cod promoțional">
+                            <button id="applyPromo" type="button">Aplică</button>
+                        </div>
+                    </div>
+
+                    <div class="summary">
+                        <p>
+                            <span>Subtotal</span>
+                            <b id="subtotal">0 lei</b>
+                        </p>
+
+                        <p>
+                            <span>Livrare</span>
+                            <b>Gratuită</b>
+                        </p>
+
+                        <p>
+                            <span>Reducere cod</span>
+                            <b id="discount">0 lei</b>
+                        </p>
+
+                        <p class="total">
+                            <span>Total</span>
+                            <b id="total">0 lei</b>
+                        </p>
+
+                        <button class="main-btn" type="button" data-page="payment">
+                            Finalizează comanda
+                        </button>
+                    </div>
+                </div>
+
+                <button class="main-btn send-order" type="button">Trimite</button>
+
+                <p class="order-note">
+                    Unul dintre operatorii noștri te va contacta pentru confirmare.
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="about panel">
+                <h1 class="page-title">Despre noi</h1>
+                <h2>Pizza Luxury</h2>
+
+                <div class="about-top">
+                    <img src="interiorul restaurantului 1.png" alt="Interior Pizza Luxury">
+                </div>
+
+                <div class="about-content">
+                    <div>
+                        <p>
+                            La Pizza Luxury, transformăm fiecare masă într-o experiență specială.
+                            Fondată în 2019 de pasionatul de gastronomie Alexandru Marin, pizzeria
+                            noastră îmbină rețetele clasice italiene cu preparate premium create
+                            pentru cei care își doresc ceva diferit.
+                        </p>
+
+                        <p>
+                            Pe lângă pizzele cunoscute și apreciate de toată lumea, oferim și
+                            specialități gourmet cu fructe de mare atent selecționate, ingrediente
+                            exotice și combinații originale care surprind prin gust și rafinament.
+                        </p>
+                    </div>
+
+                    <div>
+                        <img src="interiorul restaurantului 3.PNG" alt="Restaurant Pizza Luxury">
+
+                        <p>
+                            Atmosfera restaurantului este una aparte: un spațiu elegant și modern,
+                            conceput pentru a oferi confort și stil în egală măsură.
+                        </p>
+
+                        <p>
+                            Pizza Luxury – Rapid & Gustos, cu un plus de rafinament în fiecare felie.
+                        </p>
+                    </div>
+                </div>
+
+                <img class="wide-img" src="interiorul restaurantului 2.PNG" alt="Masă restaurant">
+            </div>
+        </section>
+
+        <section id="login" class="page">
+            <form class="login panel">
+                <h1 class="page-title">Conectare</h1>
+
+                <input type="text" placeholder="Email sau username">
+                <input type="password" placeholder="Parolă">
+
+                <button class="main-btn login-btn" type="button">Conectare</button>
+
+                <p class="form-link">
+                    Nu ai cont?
+                    <button type="button" data-page="register">Creează cont</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="register" class="page">
+            <form class="login panel">
+                <h1 class="page-title">Creare cont</h1>
+
+                <input type="text" placeholder="Nume și prenume">
+                <input type="text" placeholder="Username">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Parolă">
+                <input type="password" placeholder="Confirmă parola">
+
+                <button class="main-btn register-btn" type="button">Creează cont</button>
+
+                <p class="form-link">
+                    Ai deja cont?
+                    <button type="button" data-page="login">Conectează-te</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="payment" class="page">
+            <form class="payment panel">
+                <h1 class="page-title">Plată online</h1>
+
+                <p class="payment-text">
+                    Introdu datele cardului bancar pentru a finaliza comanda online.
+                </p>
+
+                <input type="text" placeholder="Numele de pe card">
+                <input type="text" placeholder="Numărul cardului">
+
+                <div class="payment-row">
+                    <input type="text" placeholder="MM/AA">
+                    <input type="text" placeholder="CVV">
+                </div>
+
+                <button class="main-btn pay-btn" type="button">Achită comanda</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
